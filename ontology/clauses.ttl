@@ -1,0 +1,170 @@
+@prefix uax31: <https://hiltonroscoe.com/ns/gufo/uax31#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#clauses> a owl:Ontology ;
+    dc:title "gUFO-Unicode Identifiers and Syntax clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration for the pinned UAX #31 revision 45. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+uax31:Clause-1-1-stability a cov:Clause ;
+    cov:clauseNumber "1-1-stability" ;
+    cov:clauseTitle "1.1 Stability" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-1-4-conformance a cov:Clause ;
+    cov:clauseNumber "1-4-conformance" ;
+    cov:clauseTitle "1.4 Conformance" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-2-default-identifiers a cov:Clause ;
+    cov:clauseNumber "2-default-identifiers" ;
+    cov:clauseTitle "2 Default Identifiers" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-2-4-specific-character-adjustments a cov:Clause ;
+    cov:clauseNumber "2-4-specific-character-adjustments" ;
+    cov:clauseTitle "2.4 Specific Character Adjustments" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-3-immutable-identifiers a cov:Clause ;
+    cov:clauseNumber "3-immutable-identifiers" ;
+    cov:clauseTitle "3 Immutable Identifiers" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-4-whitespace-and-syntax a cov:Clause ;
+    cov:clauseNumber "4-whitespace-and-syntax" ;
+    cov:clauseTitle "4 Whitespace and Syntax" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-4-1-whitespace a cov:Clause ;
+    cov:clauseNumber "4-1-whitespace" ;
+    cov:clauseTitle "4.1 Whitespace" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-4-1-1-bidirectional-ordering a cov:Clause ;
+    cov:clauseNumber "4-1-1-bidirectional-ordering" ;
+    cov:clauseTitle "4.1.1 Bidirectional Ordering" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-4-1-2-required-spaces a cov:Clause ;
+    cov:clauseNumber "4-1-2-required-spaces" ;
+    cov:clauseTitle "4.1.2 Required Spaces" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-4-1-3-contexts-for-ignorable-format-controls a cov:Clause ;
+    cov:clauseNumber "4-1-3-contexts-for-ignorable-format-controls" ;
+    cov:clauseTitle "4.1.3 Contexts for Ignorable Format Controls" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-4-2-syntax a cov:Clause ;
+    cov:clauseNumber "4-2-syntax" ;
+    cov:clauseTitle "4.2 Syntax" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-4-2-1-user-defined-operators a cov:Clause ;
+    cov:clauseNumber "4-2-1-user-defined-operators" ;
+    cov:clauseTitle "4.2.1 User-Defined Operators" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-4-3-pattern-syntax a cov:Clause ;
+    cov:clauseNumber "4-3-pattern-syntax" ;
+    cov:clauseTitle "4.3 Pattern Syntax" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-5-normalization-and-case a cov:Clause ;
+    cov:clauseNumber "5-normalization-and-case" ;
+    cov:clauseTitle "5 Normalization and Case" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-5-1-1-modifications-for-characters-that-behave-like-combining-marks a cov:Clause ;
+    cov:clauseNumber "5-1-1-modifications-for-characters-that-behave-like-combining-marks" ;
+    cov:clauseTitle "5.1.1 Modifications for Characters that Behave Like Combining Marks" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-5-1-2-modifications-for-irregularly-decomposing-characters a cov:Clause ;
+    cov:clauseNumber "5-1-2-modifications-for-irregularly-decomposing-characters" ;
+    cov:clauseTitle "5.1.2 Modifications for Irregularly Decomposing Characters" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-5-1-3-identifier-closure-under-normalization a cov:Clause ;
+    cov:clauseNumber "5-1-3-identifier-closure-under-normalization" ;
+    cov:clauseTitle "5.1.3 Identifier Closure Under Normalization" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-5-2-1-edge-cases-for-folding a cov:Clause ;
+    cov:clauseNumber "5-2-1-edge-cases-for-folding" ;
+    cov:clauseTitle "5.2.1 Edge Cases for Folding" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-6-hashtag-identifiers a cov:Clause ;
+    cov:clauseNumber "6-hashtag-identifiers" ;
+    cov:clauseTitle "6 Hashtag Identifiers" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-7-standard-profiles a cov:Clause ;
+    cov:clauseNumber "7-standard-profiles" ;
+    cov:clauseTitle "7 Standard Profiles" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-7-1-mathematical-compatibility-notation-profile a cov:Clause ;
+    cov:clauseNumber "7-1-mathematical-compatibility-notation-profile" ;
+    cov:clauseTitle "7.1 Mathematical Compatibility Notation Profile" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-7-2-emoji-profile a cov:Clause ;
+    cov:clauseNumber "7-2-emoji-profile" ;
+    cov:clauseTitle "7.2 Emoji Profile" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax31:Clause-7-3-default-ignorable-exclusion-profile a cov:Clause ;
+    cov:clauseNumber "7-3-default-ignorable-exclusion-profile" ;
+    cov:clauseTitle "7.3 Default-Ignorable Exclusion Profile" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .

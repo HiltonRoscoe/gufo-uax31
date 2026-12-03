@@ -1,0 +1,30 @@
+@prefix uax31: <https://hiltonroscoe.com/ns/gufo/uax31#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T2 citation records. This module is not a reasoned spine.
+# It imports the citation vocabulary. The spine does not.
+# Neither target ontology is imported. Neither class is subclassed.
+<https://hiltonroscoe.com/ns/gufo/uax31#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax31#> , <https://hiltonroscoe.com/ns/gufo/citation#> ;
+    dc:title "gUFO-Unicode Identifiers and Syntax citation records"@en ;
+    rdfs:comment "Bookkeeping for cited editions that are not the modeled editions. Not part of the domain T-box."@en .
+
+uax31:citedUax15 a markup:ReferencedPublication ;
+    rdfs:label "UAX #15 as cited by UAX #31"@en ;
+    rdfs:comment "Normalization forms are used by the identifier requirements. The bibliography names both the Unicode 18.0 copy and an undated latest URL, so the cited edition is not the single modeled edition."@en ;
+    cit:citedEdition "UAX #15 for Unicode 18.0 (tr15-58.html) and the undated latest URL, as listed by UAX #41 revision 38" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax15#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax15#> cit:modeledEdition "revision 58, 2026-08-12, Unicode 18.0.0" .
+
+uax31:citedXml a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 as cited by UAX #31"@en ;
+    rdfs:comment "Named as guidelines for meaningful identifiers, and as a repertoire that is similar to and not the same as these identifier classes. The citation says 5th Edition or later."@en ;
+    cit:citedEdition "XML 1.0 5th Edition or later" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 (Fifth Edition, 26 November 2008)" .

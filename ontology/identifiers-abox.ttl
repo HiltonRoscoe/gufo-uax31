@@ -1,0 +1,12 @@
+@prefix uax31: <https://hiltonroscoe.com/ns/gufo/uax31#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#identifiers-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax31#> , <https://hiltonroscoe.com/ns/gufo/uax31#identifiers> ;
+    dc:title "gUFO-Unicode Identifiers and Syntax identifier examples"@en ;
+    rdfs:comment "The annex states the two syntaxes. Closed sets are definitional individuals in the T-box. A further member of any closed set is an inconsistency probe, not an asserted axiom."@en .
+
+uax31:annex31 markup:defines uax31:identifierSyntax , uax31:hashtagSyntax .

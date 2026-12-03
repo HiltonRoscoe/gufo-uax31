@@ -1,0 +1,124 @@
+@prefix uax31: <https://hiltonroscoe.com/ns/gufo/uax31#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#coverage> a owl:Ontology ;
+    dc:title "gUFO-Unicode Identifiers and Syntax clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+uax31:Coverage-1-1-stability a cov:ClauseCoverage ;
+    cov:clauseNumber "1-1-stability" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax31:PermittedCategoryChange .
+
+uax31:Coverage-1-4-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax31:ConformanceRequirement .
+
+uax31:Coverage-2-default-identifiers a cov:ClauseCoverage ;
+    cov:clauseNumber "2-default-identifiers" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax31:IdentifierSyntax .
+
+uax31:Coverage-2-4-specific-character-adjustments a cov:ClauseCoverage ;
+    cov:clauseNumber "2-4-specific-character-adjustments" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The recommended scripts, the excluded scripts, the limited-use scripts, and the optional start, medial, and continue characters are code-point tables for Unicode 18.0.0. Membership is defined by the character database specified in UAX #44. OWL 2 DL does not state that table." .
+
+uax31:Coverage-3-immutable-identifiers a cov:ClauseCoverage ;
+    cov:clauseNumber "3-immutable-identifiers" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax31:r2 .
+
+uax31:Coverage-4-whitespace-and-syntax a cov:ClauseCoverage ;
+    cov:clauseNumber "4-whitespace-and-syntax" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax31:r3 .
+
+uax31:Coverage-4-1-whitespace a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-whitespace" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax31:r3a .
+
+uax31:Coverage-4-1-1-bidirectional-ordering a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-1-bidirectional-ordering" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Bidirectional ordering of identifiers is the algorithm of UAX #9, which this ontology cites and does not import. Re-axiomatizing that algorithm would put UAX #9 classes in this namespace." .
+
+uax31:Coverage-4-1-2-required-spaces a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-2-required-spaces" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required space is an order between lexical elements. OWL 2 DL does not state that order, and the boundary characters are the pattern white-space set in the character database." .
+
+uax31:Coverage-4-1-3-contexts-for-ignorable-format-controls a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-3-contexts-for-ignorable-format-controls" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The contexts are sequences of ignorable format controls around identifiers. OWL 2 DL does not state those sequences, and the controls are code points in the character database." .
+
+uax31:Coverage-4-2-syntax a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-syntax" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax31:r3b .
+
+uax31:Coverage-4-2-1-user-defined-operators a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-1-user-defined-operators" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax31:r3c .
+
+uax31:Coverage-4-3-pattern-syntax a cov:ClauseCoverage ;
+    cov:clauseNumber "4-3-pattern-syntax" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax31:ImmutableLexicalProperty .
+
+uax31:Coverage-5-normalization-and-case a cov:ClauseCoverage ;
+    cov:clauseNumber "5-normalization-and-case" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax31:ConformanceRequirement .
+
+uax31:Coverage-5-1-1-modifications-for-characters-that-behave-like-combining-marks a cov:ClauseCoverage ;
+    cov:clauseNumber "5-1-1-modifications-for-characters-that-behave-like-combining-marks" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Characters that behave like combining marks under NFKC are a derived set in the character database for Unicode 18.0.0. The walk that builds XID_Start from ID_Start reads that set. OWL 2 DL does not state the walk." .
+
+uax31:Coverage-5-1-2-modifications-for-irregularly-decomposing-characters a cov:ClauseCoverage ;
+    cov:clauseNumber "5-1-2-modifications-for-irregularly-decomposing-characters" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Irregular decomposition is a property of particular characters in the Unicode 18.0.0 decomposition mappings specified by UAX #44. OWL 2 DL does not state those mappings." .
+
+uax31:Coverage-5-1-3-identifier-closure-under-normalization a cov:ClauseCoverage ;
+    cov:clauseNumber "5-1-3-identifier-closure-under-normalization" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Identifier closure under normalization walks decomposition mappings so that a normalized identifier stays inside the identifier characters. UAX #15 is cited and not imported, and the mappings are the character database. OWL 2 DL does not state that walk." .
+
+uax31:Coverage-5-2-1-edge-cases-for-folding a cov:ClauseCoverage ;
+    cov:clauseNumber "5-2-1-edge-cases-for-folding" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Case-fold edge cases are rows of the Unicode 18.0.0 case-fold data. The case-insensitive requirements are encoded. The rows themselves are not a closed enumeration independent of that data." .
+
+uax31:Coverage-6-hashtag-identifiers a cov:ClauseCoverage ;
+    cov:clauseNumber "6-hashtag-identifiers" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax31:HashtagMarker .
+
+uax31:Coverage-7-standard-profiles a cov:ClauseCoverage ;
+    cov:clauseNumber "7-standard-profiles" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax31:StandardProfile .
+
+uax31:Coverage-7-1-mathematical-compatibility-notation-profile a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-mathematical-compatibility-notation-profile" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax31:mathematicalCompatibility .
+
+uax31:Coverage-7-2-emoji-profile a cov:ClauseCoverage ;
+    cov:clauseNumber "7-2-emoji-profile" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax31:emojiProfile .
+
+uax31:Coverage-7-3-default-ignorable-exclusion-profile a cov:ClauseCoverage ;
+    cov:clauseNumber "7-3-default-ignorable-exclusion-profile" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax31:defaultIgnorableExclusion .

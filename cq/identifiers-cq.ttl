@@ -1,0 +1,179 @@
+@prefix uax31: <https://hiltonroscoe.com/ns/gufo/uax31#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#identifiers-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Identifiers and Syntax identifier questions"@en ;
+    rdfs:comment "Positive questions check the closed sets and the two syntaxes. A negative adds a further member, or types ID_Start as an immutable pattern property, and the reasoner fails."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#cq-twelve-requirements> a cq:Question ;
+    cq:id "twelve-conformance-requirements" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 12 ;
+    cq:sparql """
+        PREFIX uax31: <https://hiltonroscoe.com/ns/gufo/uax31#>
+        SELECT ?requirement WHERE {
+            VALUES ?requirement {
+                uax31:r1 uax31:r1b uax31:r2 uax31:r3 uax31:r3a uax31:r3b uax31:r3c
+                uax31:r4 uax31:r5 uax31:r6 uax31:r7 uax31:r8
+            }
+            ?requirement a uax31:ConformanceRequirement .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#cq-six-properties> a cq:Question ;
+    cq:id "six-lexical-properties" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 6 ;
+    cq:sparql """
+        PREFIX uax31: <https://hiltonroscoe.com/ns/gufo/uax31#>
+        SELECT ?property WHERE {
+            VALUES ?property {
+                uax31:idStart uax31:idContinue uax31:xidStart uax31:xidContinue
+                uax31:patternSyntax uax31:patternWhiteSpace
+            }
+            ?property a uax31:LexicalProperty .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#cq-syntax-language> a cq:Question ;
+    cq:id "syntax-is-formal-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax31: <https://hiltonroscoe.com/ns/gufo/uax31#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+            uax31:identifierSyntax a markup:FormalLanguage .
+            uax31:hashtagSyntax a markup:FormalLanguage .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#cq-annex-defines> a cq:Question ;
+    cq:id "annex-defines-syntaxes" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax31: <https://hiltonroscoe.com/ns/gufo/uax31#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+            uax31:annex31 markup:defines uax31:identifierSyntax .
+            uax31:annex31 markup:defines uax31:hashtagSyntax .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#cq-pattern-disjoint> a cq:Question ;
+    cq:id "pattern-sets-disjoint" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax31: <https://hiltonroscoe.com/ns/gufo/uax31#>
+        ASK {
+            uax31:patternSyntax uax31:disjointFrom uax31:patternWhiteSpace .
+            uax31:patternWhiteSpace uax31:disjointFrom uax31:idContinue .
+            uax31:patternSyntax uax31:disjointFrom uax31:xidContinue .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#cq-profiles> a cq:Question ;
+    cq:id "three-standard-profiles" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 3 ;
+    cq:sparql """
+        PREFIX uax31: <https://hiltonroscoe.com/ns/gufo/uax31#>
+        SELECT ?profile WHERE {
+            VALUES ?profile {
+                uax31:mathematicalCompatibility uax31:emojiProfile uax31:defaultIgnorableExclusion
+            }
+            ?profile a uax31:StandardProfile .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#cq-markers> a cq:Question ;
+    cq:id "three-hashtag-markers" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 3 ;
+    cq:sparql """
+        PREFIX uax31: <https://hiltonroscoe.com/ns/gufo/uax31#>
+        SELECT ?marker WHERE {
+            VALUES ?marker { uax31:numberSign uax31:smallNumberSign uax31:fullwidthNumberSign }
+            ?marker a uax31:HashtagMarker .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#cq-changes> a cq:Question ;
+    cq:id "six-permitted-changes" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 6 ;
+    cq:sparql """
+        PREFIX uax31: <https://hiltonroscoe.com/ns/gufo/uax31#>
+        SELECT ?change WHERE {
+            VALUES ?change {
+                uax31:unassignedToIdStart uax31:unassignedToIdNonstart uax31:unassignedToOtherAssigned
+                uax31:otherAssignedToIdStart uax31:otherAssignedToIdNonstart uax31:idNonstartToIdStart
+            }
+            ?change a uax31:PermittedCategoryChange .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#cq-thirteenth> a cq:Question ;
+    cq:id "thirteenth-conformance-requirement" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax31: <https://hiltonroscoe.com/ns/gufo/uax31#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax31:withdrawnRequirement a uax31:ConformanceRequirement ;
+    owl:differentFrom uax31:r1, uax31:r1b, uax31:r2, uax31:r3, uax31:r3a, uax31:r3b, uax31:r3c, uax31:r4, uax31:r5, uax31:r6, uax31:r7, uax31:r8 .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#cq-seventh-property> a cq:Question ;
+    cq:id "seventh-lexical-property" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax31: <https://hiltonroscoe.com/ns/gufo/uax31#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax31:notALexicalProperty a uax31:LexicalProperty ;
+    owl:differentFrom uax31:idStart, uax31:idContinue, uax31:xidStart, uax31:xidContinue, uax31:patternSyntax, uax31:patternWhiteSpace .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#cq-id-start-immutable> a cq:Question ;
+    cq:id "id-start-not-immutable" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax31: <https://hiltonroscoe.com/ns/gufo/uax31#> .
+uax31:idStart a uax31:ImmutableLexicalProperty .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#cq-fourth-marker> a cq:Question ;
+    cq:id "fourth-hashtag-marker" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax31: <https://hiltonroscoe.com/ns/gufo/uax31#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax31:notAHashtagMarker a uax31:HashtagMarker ;
+    owl:differentFrom uax31:numberSign, uax31:smallNumberSign, uax31:fullwidthNumberSign .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#cq-fourth-profile> a cq:Question ;
+    cq:id "fourth-standard-profile" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax31: <https://hiltonroscoe.com/ns/gufo/uax31#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax31:notAStandardProfile a uax31:StandardProfile ;
+    owl:differentFrom uax31:mathematicalCompatibility, uax31:emojiProfile, uax31:defaultIgnorableExclusion .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#cq-seventh-change> a cq:Question ;
+    cq:id "seventh-permitted-change" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax31: <https://hiltonroscoe.com/ns/gufo/uax31#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax31:notAPermittedChange a uax31:PermittedCategoryChange ;
+    owl:differentFrom uax31:unassignedToIdStart, uax31:unassignedToIdNonstart, uax31:unassignedToOtherAssigned, uax31:otherAssignedToIdStart, uax31:otherAssignedToIdNonstart, uax31:idNonstartToIdStart .""" .

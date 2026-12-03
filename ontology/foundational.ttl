@@ -1,0 +1,49 @@
+@prefix uax31: <https://hiltonroscoe.com/ns/gufo/uax31#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Unicode Identifiers and Syntax spine"@en ;
+    rdfs:comment """
+        Phase 1 spine. gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared in this module.
+
+        Reference rows, before any axiom of a construct:
+        markup is the queue edge. Import https://hiltonroscoe.com/ns/gufo/markup#.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in that ontology.
+        The pinned edition is UAX #31 revision 45, 2026-09-01, Unicode 18.0.0,
+        https://www.unicode.org/reports/tr31/tr31-45.html.
+        The undated latest URL is not this pin.
+        The Unicode Standard, Version 18.0.0, is T4: citation, not an import.
+        UAX #41 revision 38, 2026-10-01, is T4: citation, not an import.
+        UAX #44 for Unicode 18.0.0 is T4: citation, not an import.
+        UAX #9, UTS #39, UTS #35, UTS #46, UTS #51, UTS #55, UTR #36,
+        and the identifier stability policy are T4: citation, not an import.
+        UAX #15 is T2. Cited edition: Unicode 18.0 tr15-58.html and the undated
+        latest URL, both listed by UAX #41 revision 38. Modeled edition:
+        revision 58, 2026-08-12, Unicode 18.0.0, at
+        https://hiltonroscoe.com/ns/gufo/uax15#. The record is
+        ontology/references.ttl. This spine does not import that ontology.
+        No normalization-form class is declared in this namespace.
+        XML 1.0 is T2. Cited edition: 5th Edition or later. Modeled edition:
+        XML 1.0 (Fifth Edition, 26 November 2008), at
+        https://hiltonroscoe.com/ns/gufo/xml#. This spine does not import it.
+        An immutable identifier is not an XML name. Not a subclass.
+        Not markup:alignsWith.
+        XDM, the function library, serialization, and the grove are not named.
+        This spine does not import those IRIs.
+        uax31:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+uax31:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
