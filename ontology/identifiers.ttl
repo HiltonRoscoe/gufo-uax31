@@ -1,0 +1,357 @@
+@prefix uax31: <https://hiltonroscoe.com/ns/gufo/uax31#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+# markup and gUFO are imported through the spine. No other ontology is imported.
+# No owner axiom of markup:FormalLanguage is false of uax31:IdentifierSyntax:
+# a formal language is a rule-set, and the annex that states it is a different individual.
+# No owner axiom of markup:Constraint is false of uax31:ConformanceRequirement:
+# each requirement is one rule and does not itself obtain or fail.
+# UAX #15 is T2. This module does not import https://hiltonroscoe.com/ns/gufo/uax15#
+# and does not declare a normalization form.
+# XML 1.0 is T2. This module does not import https://hiltonroscoe.com/ns/gufo/xml#
+# and does not declare an XML name. Not a subclass. Not markup:alignsWith.
+# UAX #44, UAX #9, and UTS #51 stay citations. Code-point membership,
+# bidirectional ordering, and the emoji continue set are recorded, not re-axiomatized.
+# Particular, then stereotype, for every class below: abstract individual,
+# gufo:AbstractIndividualType.
+<https://hiltonroscoe.com/ns/gufo/uax31#identifiers> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax31#> ;
+    dc:title "gUFO-Unicode Identifiers and Syntax identifiers"@en ;
+    rdfs:comment "Phase 2. Lexical properties, conformance requirements, profiles, hashtag markers, and permitted category changes."@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Syntax
+# ---------------------------------------------------------------------------
+
+uax31:IdentifierSyntax a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "identifier syntax"@en ;
+    skos:definition "A rule-set whose tokens are a start character, then continue characters, with a medial character only when a continue sequence follows it."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The annex states two such rule-sets, the default identifier syntax and the hashtag syntax. Profiles adjust the sets. They do not replace the rule-set."@en ;
+    cov:clauseNumber "2-default-identifiers" ;
+    cov:clauseNumber "6-hashtag-identifiers" .
+
+uax31:identifierSyntax a uax31:IdentifierSyntax , gufo:AbstractIndividual ;
+    rdfs:label "default identifier syntax"@en ;
+    rdfs:comment "The default syntax. Start and continue are lexical properties, or a declared profile of those properties. Medial is empty unless a profile adds it."@en .
+
+uax31:hashtagSyntax a uax31:IdentifierSyntax , gufo:AbstractIndividual ;
+    rdfs:label "hashtag identifier syntax"@en ;
+    rdfs:comment "The hashtag syntax. Its start is the three number-sign markers. Its continue adds emoji and a few signs, and then removes those markers. The emoji addition is recorded."@en .
+
+# ---------------------------------------------------------------------------
+# Lexical properties
+# ---------------------------------------------------------------------------
+
+uax31:LexicalProperty a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "lexical property"@en ;
+    skos:definition "An abstract individual that names one lexical character property used to parse identifiers and pattern syntax."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The six properties are closed. Code-point membership is the character database and is not a class here. ID_Nonstart is not one of these properties."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            uax31:idStart uax31:idContinue uax31:xidStart uax31:xidContinue
+            uax31:patternSyntax uax31:patternWhiteSpace
+        )
+    ] ;
+    cov:clauseNumber "2-default-identifiers" ;
+    cov:clauseNumber "4-3-pattern-syntax" .
+
+uax31:ImmutableLexicalProperty a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax31:LexicalProperty ;
+    rdfs:label "immutable lexical property"@en ;
+    skos:definition "A lexical property whose character set does not gain or lose characters in a later Unicode version."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Pattern syntax and pattern white space are this pair. The identifier properties may grow, so they are not this class. No owner axiom of lexical property is false of this subclass: each member is one of the six properties."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax31:patternSyntax uax31:patternWhiteSpace )
+    ] ;
+    cov:clauseNumber "1-1-stability" ;
+    cov:clauseNumber "4-3-pattern-syntax" .
+
+uax31:disjointFrom a owl:ObjectProperty , owl:SymmetricProperty , owl:IrreflexiveProperty ;
+    rdfs:label "disjoint from"@en ;
+    skos:definition "Relates two lexical properties whose character sets do not share a code point, in this version or a later one."@en ;
+    rdfs:domain uax31:LexicalProperty ;
+    rdfs:range uax31:LexicalProperty .
+
+[] a owl:AllDifferent ;
+    owl:members (
+        uax31:idStart uax31:idContinue uax31:xidStart uax31:xidContinue
+        uax31:patternSyntax uax31:patternWhiteSpace
+        uax31:idNonstart uax31:otherAssigned uax31:unassigned
+    ) .
+
+uax31:idStart a uax31:LexicalProperty , gufo:AbstractIndividual ;
+    rdfs:label "ID_Start"@en ;
+    rdfs:comment "Characters that may start a default identifier before the NFKC adjustments. Derived from letters and letter numbers, plus the stability additions, excluding pattern characters."@en .
+
+uax31:idContinue a uax31:LexicalProperty , gufo:AbstractIndividual ;
+    rdfs:label "ID_Continue"@en ;
+    rdfs:comment "Characters that may continue a default identifier before the NFKC adjustments. Includes the start characters, marks, decimal numbers, and connector punctuation, excluding pattern characters."@en .
+
+uax31:xidStart a uax31:LexicalProperty , gufo:AbstractIndividual ;
+    rdfs:label "XID_Start"@en ;
+    rdfs:comment "The start class after the NFKC adjustments. Recommended over ID_Start where spoofing matters."@en .
+
+uax31:xidContinue a uax31:LexicalProperty , gufo:AbstractIndividual ;
+    rdfs:label "XID_Continue"@en ;
+    rdfs:comment "The continue class after the NFKC adjustments, and a superset of XID_Start. These are the identifier characters in the recommended partition."@en .
+
+uax31:patternSyntax a uax31:LexicalProperty , uax31:ImmutableLexicalProperty , gufo:AbstractIndividual ;
+    rdfs:label "Pattern_Syntax"@en ;
+    rdfs:comment "Characters reserved for pattern syntax. The set does not change across Unicode versions, and it does not overlap identifier characters or pattern white space."@en ;
+    uax31:disjointFrom uax31:patternWhiteSpace , uax31:idContinue , uax31:xidContinue , uax31:idStart , uax31:xidStart .
+
+uax31:patternWhiteSpace a uax31:LexicalProperty , uax31:ImmutableLexicalProperty , gufo:AbstractIndividual ;
+    rdfs:label "Pattern_White_Space"@en ;
+    rdfs:comment "Characters reserved for pattern white space. The set does not change across Unicode versions, and it does not overlap identifier characters or pattern syntax."@en ;
+    uax31:disjointFrom uax31:idContinue , uax31:xidContinue , uax31:idStart , uax31:xidStart .
+
+# ---------------------------------------------------------------------------
+# Stability categories and permitted changes
+# ---------------------------------------------------------------------------
+
+uax31:StabilityCategory a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "stability category"@en ;
+    skos:definition "An abstract individual that names one cell of the identifier stability partition: start, nonstart, other assigned, or unassigned."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ID_Nonstart is this partition and is not a character-database property. Pattern syntax and pattern white space are immutable lexical properties, not cells of this table."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax31:idStart uax31:idNonstart uax31:otherAssigned uax31:unassigned )
+    ] ;
+    cov:clauseNumber "1-1-stability" .
+
+uax31:idNonstart a uax31:StabilityCategory , gufo:AbstractIndividual ;
+    rdfs:label "ID_Nonstart"@en ;
+    rdfs:comment "Identifier characters that are not start characters. A later version may move one of these into ID_Start. It is not a formal character-database property."@en .
+
+uax31:otherAssigned a uax31:StabilityCategory , gufo:AbstractIndividual ;
+    rdfs:label "other assigned"@en ;
+    rdfs:comment "Assigned characters that are not identifier characters. A later version may move one into ID_Start or ID_Nonstart."@en .
+
+uax31:unassigned a uax31:StabilityCategory , gufo:AbstractIndividual ;
+    rdfs:label "unassigned"@en ;
+    rdfs:comment "Code points that this version has not assigned. A later version may assign one as a start character, a nonstart character, or another assigned character."@en .
+
+uax31:fromCategory a owl:ObjectProperty ;
+    rdfs:label "from category"@en ;
+    skos:definition "The stability category a permitted change leaves."@en ;
+    rdfs:domain uax31:PermittedCategoryChange ;
+    rdfs:range uax31:StabilityCategory .
+
+uax31:toCategory a owl:ObjectProperty ;
+    rdfs:label "to category"@en ;
+    skos:definition "The stability category a permitted change enters."@en ;
+    rdfs:domain uax31:PermittedCategoryChange ;
+    rdfs:range uax31:StabilityCategory .
+
+uax31:PermittedCategoryChange a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "permitted category change"@en ;
+    skos:definition "An abstract individual that names one change of stability category allowed in a later Unicode version."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The six changes are closed. A character does not leave pattern syntax or pattern white space, and it does not leave ID_Start."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            uax31:unassignedToIdStart uax31:unassignedToIdNonstart uax31:unassignedToOtherAssigned
+            uax31:otherAssignedToIdStart uax31:otherAssignedToIdNonstart uax31:idNonstartToIdStart
+        )
+    ] ;
+    cov:clauseNumber "1-1-stability" .
+
+[] a owl:AllDifferent ;
+    owl:members (
+        uax31:unassignedToIdStart uax31:unassignedToIdNonstart uax31:unassignedToOtherAssigned
+        uax31:otherAssignedToIdStart uax31:otherAssignedToIdNonstart uax31:idNonstartToIdStart
+    ) .
+
+uax31:unassignedToIdStart a uax31:PermittedCategoryChange , gufo:AbstractIndividual ;
+    rdfs:label "unassigned to ID_Start"@en ;
+    uax31:fromCategory uax31:unassigned ;
+    uax31:toCategory uax31:idStart .
+
+uax31:unassignedToIdNonstart a uax31:PermittedCategoryChange , gufo:AbstractIndividual ;
+    rdfs:label "unassigned to ID_Nonstart"@en ;
+    uax31:fromCategory uax31:unassigned ;
+    uax31:toCategory uax31:idNonstart .
+
+uax31:unassignedToOtherAssigned a uax31:PermittedCategoryChange , gufo:AbstractIndividual ;
+    rdfs:label "unassigned to other assigned"@en ;
+    uax31:fromCategory uax31:unassigned ;
+    uax31:toCategory uax31:otherAssigned .
+
+uax31:otherAssignedToIdStart a uax31:PermittedCategoryChange , gufo:AbstractIndividual ;
+    rdfs:label "other assigned to ID_Start"@en ;
+    uax31:fromCategory uax31:otherAssigned ;
+    uax31:toCategory uax31:idStart .
+
+uax31:otherAssignedToIdNonstart a uax31:PermittedCategoryChange , gufo:AbstractIndividual ;
+    rdfs:label "other assigned to ID_Nonstart"@en ;
+    uax31:fromCategory uax31:otherAssigned ;
+    uax31:toCategory uax31:idNonstart .
+
+uax31:idNonstartToIdStart a uax31:PermittedCategoryChange , gufo:AbstractIndividual ;
+    rdfs:label "ID_Nonstart to ID_Start"@en ;
+    uax31:fromCategory uax31:idNonstart ;
+    uax31:toCategory uax31:idStart .
+
+# ---------------------------------------------------------------------------
+# Conformance requirements
+# ---------------------------------------------------------------------------
+
+uax31:ConformanceRequirement a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "conformance requirement"@en ;
+    skos:definition "A rule an implementation names when it claims conformance, choosing which identifier and pattern behavior it observes."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of markup:Constraint is false of this class. The twelve requirements are closed. Withdrawn requirement R1a is not one of them. Observing both the white-space requirement and the syntax requirement is what the annex calls observing the combined pattern requirement. Those three individuals stay distinct."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            uax31:r1 uax31:r1b uax31:r2 uax31:r3 uax31:r3a uax31:r3b uax31:r3c
+            uax31:r4 uax31:r5 uax31:r6 uax31:r7 uax31:r8
+        )
+    ] ;
+    cov:clauseNumber "1-4-conformance" ;
+    cov:clauseNumber "5-normalization-and-case" .
+
+[] a owl:AllDifferent ;
+    owl:members (
+        uax31:r1 uax31:r1b uax31:r2 uax31:r3 uax31:r3a uax31:r3b uax31:r3c
+        uax31:r4 uax31:r5 uax31:r6 uax31:r7 uax31:r8
+    ) .
+
+uax31:r1 a uax31:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "R1 default identifiers"@en ;
+    rdfs:comment "Observe default identifiers, either with the XID properties and an empty medial class, or with a declared profile of that choice."@en ;
+    cov:clauseNumber "2-default-identifiers" .
+
+uax31:r1b a uax31:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "R1b stable identifiers"@en ;
+    rdfs:comment "Keep identifiers stable across Unicode versions when the profile would otherwise drop characters."@en ;
+    cov:clauseNumber "2-default-identifiers" .
+
+uax31:r2 a uax31:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "R2 immutable identifiers"@en ;
+    rdfs:comment "Observe immutable identifiers, either by excluding only pattern characters or by freezing a version's identifier classes and allowing later unassigned characters. This requirement is not the default-identifier requirement."@en ;
+    cov:clauseNumber "3-immutable-identifiers" .
+
+uax31:r3 a uax31:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "R3 pattern characters"@en ;
+    rdfs:comment "Observe both pattern white space and pattern syntax. A profile that adds a pattern character to an identifier does not meet this requirement unmodified."@en ;
+    cov:clauseNumber "4-whitespace-and-syntax" .
+
+uax31:r3a a uax31:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "R3a pattern white space"@en ;
+    rdfs:comment "Treat pattern white space as the white space of the pattern, including the line boundaries the requirement names."@en ;
+    cov:clauseNumber "4-1-whitespace" .
+
+uax31:r3b a uax31:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "R3b pattern syntax"@en ;
+    rdfs:comment "Treat pattern syntax characters as syntax, so a future meaning for an unused one can be added without changing old literals that quoted it."@en ;
+    cov:clauseNumber "4-2-syntax" .
+
+uax31:r3c a uax31:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "R3c operator identifiers"@en ;
+    rdfs:comment "Allow operator identifiers under a declared profile of the pattern-syntax requirement."@en ;
+    cov:clauseNumber "4-2-1-user-defined-operators" .
+
+uax31:r4 a uax31:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "R4 equivalent normalized identifiers"@en ;
+    rdfs:comment "Treat two identifiers as equivalent when they have the same stated normalization form, and apply the XID adjustments when that form is NFKC. The form itself is not declared here."@en ;
+    cov:clauseNumber "5-normalization-and-case" .
+
+uax31:r5 a uax31:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "R5 equivalent case-insensitive identifiers"@en ;
+    rdfs:comment "Treat two identifiers as equivalent under the stated case folding, together with the normalization the requirement pairs with it."@en ;
+    cov:clauseNumber "5-normalization-and-case" .
+
+uax31:r6 a uax31:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "R6 filtered normalized identifiers"@en ;
+    rdfs:comment "Accept an identifier only when it is already in the stated normalization form, with the same XID adjustments when that form is NFKC."@en ;
+    cov:clauseNumber "5-normalization-and-case" .
+
+uax31:r7 a uax31:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "R7 filtered case-insensitive identifiers"@en ;
+    rdfs:comment "Accept an identifier only when it is already in the stated case-insensitive form."@en ;
+    cov:clauseNumber "5-normalization-and-case" .
+
+uax31:r8 a uax31:ConformanceRequirement , gufo:AbstractIndividual ;
+    rdfs:label "R8 hashtag identifiers"@en ;
+    rdfs:comment "Observe hashtag identifiers, either with the three number-sign markers or with a declared profile of that choice."@en ;
+    cov:clauseNumber "6-hashtag-identifiers" .
+
+# ---------------------------------------------------------------------------
+# Hashtag markers
+# ---------------------------------------------------------------------------
+
+uax31:HashtagMarker a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "hashtag marker"@en ;
+    skos:definition "An abstract individual that names one character that starts a hashtag identifier."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The three markers are the number sign and its two compatibility equivalents. The continue set that adds emoji is recorded with UTS #51."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax31:numberSign uax31:smallNumberSign uax31:fullwidthNumberSign )
+    ] ;
+    cov:clauseNumber "6-hashtag-identifiers" .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax31:numberSign uax31:smallNumberSign uax31:fullwidthNumberSign ) .
+
+uax31:numberSign a uax31:HashtagMarker , gufo:AbstractIndividual ;
+    rdfs:label "number sign"@en ;
+    rdfs:comment "U+0023. One of the three hashtag start characters."@en .
+
+uax31:smallNumberSign a uax31:HashtagMarker , gufo:AbstractIndividual ;
+    rdfs:label "small number sign"@en ;
+    rdfs:comment "U+FE5F. A compatibility equivalent of the number sign, and a hashtag start character."@en .
+
+uax31:fullwidthNumberSign a uax31:HashtagMarker , gufo:AbstractIndividual ;
+    rdfs:label "fullwidth number sign"@en ;
+    rdfs:comment "U+FF03. A compatibility equivalent of the number sign, and a hashtag start character."@en .
+
+# ---------------------------------------------------------------------------
+# Standard profiles
+# ---------------------------------------------------------------------------
+
+uax31:StandardProfile a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "standard profile"@en ;
+    skos:definition "An abstract individual that names one standard adjustment of the identifier or pattern sets."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A profile adds or removes characters. It is not a conformance requirement. The three profiles are closed. The character lists inside each profile are recorded with the character database."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uax31:mathematicalCompatibility uax31:emojiProfile uax31:defaultIgnorableExclusion )
+    ] ;
+    cov:clauseNumber "7-standard-profiles" .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax31:mathematicalCompatibility uax31:emojiProfile uax31:defaultIgnorableExclusion ) .
+
+uax31:mathematicalCompatibility a uax31:StandardProfile , gufo:AbstractIndividual ;
+    rdfs:label "mathematical compatibility notation profile"@en ;
+    rdfs:comment "Adds compatibility characters used in mathematical notation to the identifier sets, under the pattern-syntax requirement."@en ;
+    cov:clauseNumber "7-1-mathematical-compatibility-notation-profile" .
+
+uax31:emojiProfile a uax31:StandardProfile , gufo:AbstractIndividual ;
+    rdfs:label "emoji profile"@en ;
+    rdfs:comment "Adds the recommended emoji set to the identifier sets. Which characters those are is the emoji data, and that list is recorded."@en ;
+    cov:clauseNumber "7-2-emoji-profile" .
+
+uax31:defaultIgnorableExclusion a uax31:StandardProfile , gufo:AbstractIndividual ;
+    rdfs:label "default-ignorable exclusion profile"@en ;
+    rdfs:comment "Removes default-ignorable code points from identifiers, including variation selectors, so they are not part of a general-purpose identifier."@en ;
+    cov:clauseNumber "7-3-default-ignorable-exclusion-profile" .

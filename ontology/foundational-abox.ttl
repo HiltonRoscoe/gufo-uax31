@@ -1,0 +1,59 @@
+@prefix uax31: <https://hiltonroscoe.com/ns/gufo/uax31#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax31#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Unicode Identifiers and Syntax spine examples"@en ;
+    rdfs:comment "The pinned annex, and T4 citations for documents this annex names. T2 records are in ontology/references.ttl. This module declares no domain class."@en .
+
+uax31:annex31 a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "UAX #31 revision 45"@en ;
+    rdfs:comment "Unicode Standard Annex #31, Unicode Identifiers and Syntax, revision 45, dated 2026-09-01, the annex of Unicode 18.0.0. This is the pinned edition. The undated latest URL is not this edition. A conforming implementation identifies this version."@en .
+
+# T4 citations. No owl:imports of an ontology for these works.
+uax31:unicodeStandard a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard, Version 18.0.0"@en ;
+    rdfs:comment "Cited edition. Case folding and the character repertoire are stated there. T4: no ontology of this standard is imported."@en .
+
+uax31:uax41 a markup:ReferencedPublication ;
+    rdfs:label "UAX #41 revision 38"@en ;
+    rdfs:comment "Unicode Standard Annex #41, Common References for Unicode Standard Annexes, revision 38, dated 2026-10-01. The pinned annex points its bibliography at this revision. T4: not imported."@en .
+
+uax31:uax44 a markup:ReferencedPublication ;
+    rdfs:label "UAX #44 for Unicode 18.0.0"@en ;
+    rdfs:comment "Cited specification of the character database, including the lexical properties and the case-fold data. T4: no ontology is imported, and no code-point membership class is declared here."@en .
+
+uax31:uax9 a markup:ReferencedPublication ;
+    rdfs:label "UAX #9"@en ;
+    rdfs:comment "Cited bidirectional algorithm. The whitespace clauses point at it. T4: not imported. The ordering is recorded."@en .
+
+uax31:uts39 a markup:ReferencedPublication ;
+    rdfs:label "UTS #39"@en ;
+    rdfs:comment "Cited security mechanisms. The general security profile holds checks that this annex no longer states as requirement R1a. T4: not imported."@en .
+
+uax31:uts35 a markup:ReferencedPublication ;
+    rdfs:label "UTS #35"@en ;
+    rdfs:comment "Cited locale-data markup language. The annex uses its set notation to illustrate property derivations. T4: the notation is not a class here."@en .
+
+uax31:uts46 a markup:ReferencedPublication ;
+    rdfs:label "UTS #46"@en ;
+    rdfs:comment "Cited IDNA compatibility processing, named as an example of a display format that differs from a comparison format. T4: not imported."@en .
+
+uax31:uts51 a markup:ReferencedPublication ;
+    rdfs:label "UTS #51"@en ;
+    rdfs:comment "Cited emoji properties for the same Unicode version, from Version 11.0 onward. The hashtag continue set that adds those properties is recorded. T4: not imported."@en .
+
+uax31:uts55 a markup:ReferencedPublication ;
+    rdfs:label "UTS #55"@en ;
+    rdfs:comment "Cited source-code handling. The annex points implementers of programming languages there. T4: not imported."@en .
+
+uax31:utr36 a markup:ReferencedPublication ;
+    rdfs:label "UTR #36"@en ;
+    rdfs:comment "Cited security considerations, named from a note on customization. T4: not imported."@en .
+
+uax31:stabilityPolicy a markup:ReferencedPublication ;
+    rdfs:label "Unicode identifier stability policy"@en ;
+    rdfs:comment "Cited consortium policy on identifier stability. T4: not imported. The permitted category changes are encoded in the identifiers module."@en .

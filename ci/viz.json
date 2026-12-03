@@ -1,0 +1,7 @@
+{
+  "title": "Unicode Identifiers and Syntax",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "identifiers": "identifiers.ttl"
+  }
+}
