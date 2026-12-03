@@ -1,0 +1,15 @@
+context Uax31Categories /* Shallow copy of the four stability categories. The six permitted changes stay events. Pattern syntax and pattern white space are not cells of this partition. */
+
+sets
+  StabilityCategory /* The stability partition. Not a second lexical-property class. */
+
+constants
+  idStart
+  idNonstart
+  otherAssigned
+  unassigned
+
+axioms
+  @categories partition(StabilityCategory,{idStart},{idNonstart},{otherAssigned},{unassigned}) /* The four cells are distinct and exhaust the partition. */
+
+end

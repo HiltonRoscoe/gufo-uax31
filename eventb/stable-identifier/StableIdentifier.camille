@@ -1,0 +1,30 @@
+machine StableIdentifier /* Once a string qualifies as an identifier, a later Unicode version leaves it qualified. The character list that achieves this stays outside the machine. */
+
+sees Uax31Version
+
+variables
+  standing /* Whether the string qualifies. */
+  version /* Which moment the qualification is judged at. */
+
+invariants
+  @typing_standing standing∈BOOL
+  @typing_version version∈Version
+  @kept standing=TRUE /* A string that qualified is not dropped. */
+
+events
+  event INITIALISATION
+  then
+  @init_standing standing ≔ TRUE
+  @init_version version ≔ current
+  end
+
+  event advance /* A later version. Enabled only while the string qualifies, and it still qualifies. */
+  where
+  @grd_standing standing=TRUE
+  @grd_version version=current
+  then
+  @act_standing standing ≔ TRUE
+  @act_version version ≔ future
+  end
+
+end

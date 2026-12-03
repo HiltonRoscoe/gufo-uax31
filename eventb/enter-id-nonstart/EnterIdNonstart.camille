@@ -1,0 +1,24 @@
+machine EnterIdNonstart /* Abstract machine for the plus signs into ID_Nonstart. The event is enabled from Unassigned or Other Assigned, and it leaves the category at ID_Nonstart. */
+
+sees Uax31Categories
+
+variables
+  category /* The character's stability category. */
+
+invariants
+  @typing_category category∈StabilityCategory
+
+events
+  event INITIALISATION
+  then
+  @init_category category ≔ unassigned
+  end
+
+  event enterIdNonstart /* One permitted change into the target category. */
+  where
+  @grd_sources category∈{unassigned,otherAssigned}
+  then
+  @act_category category ≔ idNonstart
+  end
+
+end

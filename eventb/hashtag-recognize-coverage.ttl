@@ -1,0 +1,57 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix uax31: <https://hiltonroscoe.com/ns/gufo/uax31#> .
+
+# Sentences of this development. Not part of the reasoned ontology.
+# This file imports the Event-B coverage vocabulary and does not import the identifiers module.
+
+<https://hiltonroscoe.com/ns/gufo/uax31#hashtag-recognize-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "UAX #31 hashtag recognition Event-B coverage"@en ;
+    rdfs:comment "Camille coverage for eventb/hashtag-recognize/. The identifiers module does not import this document."@en .
+
+uax31:EventB-hashtag-boundary a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-hashtag-identifiers" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax31HashtagBoundary.buc" ;
+    ebcov:rodinElement "Boundary" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: clear and preceded are machine state for the precede test. They are not hashtag markers."@en .
+
+uax31:EventB-hashtag-recognize a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-hashtag-identifiers" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "HashtagRecognize.bum" ;
+    ebcov:rodinElement "recognize" ;
+    ebcov:guard "edge∈Boundary" ;
+    ebcov:guard "edge=clear" ;
+    ebcov:action "outcome ≔ accepted" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: enabled only when no continue character precedes the start, then the string is a hashtag."@en .
+
+uax31:EventB-hashtag-recognize-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-hashtag-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HashtagRecognize_flag.bum" ;
+    ebcov:rodinElement "recognize" ;
+    ebcov:refines "recognize" ;
+    ebcov:guard "edge∈Boundary" ;
+    ebcov:guard "edge=clear" ;
+    ebcov:action "outcome ≔ accepted" ;
+    ebcov:action "acceptedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: enabled only when no continue character precedes the start, then the string is a hashtag. The concrete event adds the flag."@en .
+
+uax31:EventB-hashtag-recognize-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-hashtag-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HashtagRecognize_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: outcome=accepted exactly when acceptedFlag is TRUE."@en .
+
+uax31:EventB-hashtag-accepted-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-hashtag-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HashtagRecognize_flag.bum" ;
+    ebcov:rodinElement "acceptedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: acceptedFlag is machine state. It is not a hashtag marker."@en .
+

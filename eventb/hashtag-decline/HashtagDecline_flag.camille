@@ -1,0 +1,34 @@
+machine HashtagDecline_flag /* Superposition. outcome is retained. declinedFlag is true exactly when recognition has declined the string. */
+
+refines HashtagDecline
+
+sees Uax31HashtagDecline
+
+variables
+  outcome /* Retained from HashtagDecline. */
+  declinedFlag /* This machine's view of a declined hashtag. Not a new class. */
+
+invariants
+  @typing_outcome outcome∈Outcome
+  @typing_flag declinedFlag∈BOOL
+  @glue outcome=declined⇔declinedFlag=TRUE /* Gluing invariant. The flag matches the decline. */
+
+events
+  event INITIALISATION
+  then
+  @init_outcome outcome ≔ pending
+  @init_flag declinedFlag ≔ FALSE
+  end
+
+  event decline /* The same guards. The flag records the decline. */
+  refines decline
+  any edge
+  where
+  @grd_edge edge∈Boundary
+  @grd_preceded edge=preceded
+  then
+  @act_outcome outcome ≔ declined
+  @act_flag declinedFlag ≔ TRUE
+  end
+
+end

@@ -1,0 +1,32 @@
+machine EnterOtherAssigned_flag /* Superposition. category is retained. entered is true exactly when the category is the target of this change. */
+
+refines EnterOtherAssigned
+
+sees Uax31Categories
+
+variables
+  category /* Retained from EnterOtherAssigned. */
+  entered /* The change into this target has occurred. Not a new class. */
+
+invariants
+  @typing_category category∈StabilityCategory
+  @typing_entered entered∈BOOL
+  @glue category=otherAssigned⇔entered=TRUE /* Gluing invariant. The flag matches the target category. */
+
+events
+  event INITIALISATION
+  then
+  @init_category category ≔ unassigned
+  @init_entered entered ≔ FALSE
+  end
+
+  event enterOtherAssigned /* The same guard as the abstract event, and the flag. */
+  refines enterOtherAssigned
+  where
+  @grd_sources category=unassigned
+  then
+  @act_category category ≔ otherAssigned
+  @act_entered entered ≔ TRUE
+  end
+
+end

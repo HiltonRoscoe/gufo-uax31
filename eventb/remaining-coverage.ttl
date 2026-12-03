@@ -1,0 +1,172 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix uax31: <https://hiltonroscoe.com/ns/gufo/uax31#> .
+
+# Sentences that stay out of a machine. Not part of the reasoned ontology.
+
+<https://hiltonroscoe.com/ns/gufo/uax31#remaining-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "UAX #31 Event-B sentences left out of a machine"@en ;
+    rdfs:comment "Classification, shape, undetermined, and not-imported sentences. The identifiers module does not import this document."@en .
+
+uax31:EventB-disjoint-properties a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-stability" ;
+    ebcov:clauseNumber "4-3-pattern-syntax" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax31:LexicalProperty ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax31#LexicalProperty; class: Classification; claim: disjoint. Identifier characters, pattern syntax, and pattern white space do not overlap, in this version or a later one. The disjointness stays on the lexical properties."@en .
+
+uax31:EventB-immutable-pair a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-stability" ;
+    ebcov:clauseNumber "4-3-pattern-syntax" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax31:ImmutableLexicalProperty ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax31#ImmutableLexicalProperty; class: Classification; claim: enumeration. Pattern syntax and pattern white space are the immutable pair. Their sets do not gain or lose characters. They are not cells of the stability table."@en .
+
+uax31:EventB-identifier-superset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-stability" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax31:xidContinue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax31#xidContinue; class: Classification; claim: inherence. Identifier characters include the start characters. That inclusion has no before and no after."@en .
+
+uax31:EventB-stability-categories a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-stability" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax31:StabilityCategory ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax31#StabilityCategory; class: Classification; claim: enumeration. The four stability categories are a closed set. The machines copy them and add no member."@en .
+
+uax31:EventB-permitted-enumeration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-stability" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax31:PermittedCategoryChange ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax31#PermittedCategoryChange; class: Classification; claim: enumeration. The six permitted changes are a closed set. The machines do not restate that set as constants."@en .
+
+uax31:EventB-requirements a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-4-conformance" ;
+    ebcov:clauseNumber "5-normalization-and-case" ;
+    ebcov:clauseNumber "4-whitespace-and-syntax" ;
+    ebcov:clauseNumber "4-1-whitespace" ;
+    ebcov:clauseNumber "4-2-syntax" ;
+    ebcov:clauseNumber "4-2-1-user-defined-operators" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax31:ConformanceRequirement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax31#ConformanceRequirement; class: Classification; claim: enumeration. The twelve requirements are a closed set of constraints. Withdrawn R1a is not one of them. R3, R3a, and R3b stay distinct individuals."@en .
+
+uax31:EventB-syntax-shape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-default-identifiers" ;
+    ebcov:clauseNumber "6-hashtag-identifiers" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax31:IdentifierSyntax ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax31#IdentifierSyntax; class: Shape; claim: order. Start, continue, and medial are parts of one identifier. They are present together. The production does not replace a value."@en .
+
+uax31:EventB-medial-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-default-identifiers" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax31:IdentifierSyntax ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax31#IdentifierSyntax; class: Classification; claim: disjoint. Medial characters do not overlap start or continue. That is true of the sets with no before and no after."@en .
+
+uax31:EventB-r1-choice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-default-identifiers" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax31:r1 ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax31#r1; class: Undetermined; claim: unresolved. An implementation chooses the default sets or a profile. The annex does not choose which."@en .
+
+uax31:EventB-r1b-list a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-default-identifiers" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax31:r1b ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax31#r1b; class: Undetermined; claim: unresolved. The note says stability is typically a list of characters that qualified in some earlier version. The annex does not give that list. The retention law is the stable-identifier machine."@en .
+
+uax31:EventB-r2-choice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-immutable-identifiers" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax31:r2 ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax31#r2; class: Undetermined; claim: unresolved. An implementation chooses the pattern-exclusion definition or a profile of it. The annex does not choose which. An immutable identifier is not an XML name."@en .
+
+uax31:EventB-normalization-choice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-normalization-and-case" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax31:r4 ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax31#r4; class: Undetermined; claim: unresolved. The implementation specifies the normalization form and any excluded characters. The annex does not choose the form. The same choice is open for case folding and for the filtered requirements."@en .
+
+uax31:EventB-normalization-not-imported a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-1-3-identifier-closure-under-normalization" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax15#. No class declares this clause, and the closure walks normalization forms. That ontology is cited and not imported. Folding is enabled only after parsing has located an identifier, and the folded value is the same missing form."@en .
+
+uax31:EventB-combining-marks a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-1-1-modifications-for-characters-that-behave-like-combining-marks" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class declares this clause. The four characters are rows of the character database, not a closed set in this ontology."@en .
+
+uax31:EventB-irregular-decomposition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-1-2-modifications-for-irregularly-decomposing-characters" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class declares this clause. The excluded characters are decomposition mappings, not individuals here."@en .
+
+uax31:EventB-case-fold-edges a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-2-1-edge-cases-for-folding" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class declares this clause. The Cherokee case-fold edge is a row of the case-fold data. The annex does not choose a single folded string."@en .
+
+uax31:EventB-character-adjustments a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-4-specific-character-adjustments" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class declares this clause. The script and optional-character tables are code points for Unicode 18.0.0, not a closed set here."@en .
+
+uax31:EventB-bidi a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-1-bidirectional-ordering" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class declares this clause. The ordering is the UAX #9 algorithm, which this ontology cites and does not import."@en .
+
+uax31:EventB-required-spaces a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-2-required-spaces" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Shape; claim: order. No class declares this clause. A required space is an order of lexical elements that are present together. There is no carrier for that order."@en .
+
+uax31:EventB-ignorable-contexts a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-3-contexts-for-ignorable-format-controls" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Shape; claim: order. No class declares this clause. The contexts are sequences of format controls. There is no carrier for those sequences."@en .
+
+uax31:EventB-hashtag-markers a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-hashtag-identifiers" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax31:HashtagMarker ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax31#HashtagMarker; class: Classification; claim: enumeration. The three number-sign markers are a closed set. The recognition machines do not copy them."@en .
+
+uax31:EventB-profiles a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-standard-profiles" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax31:StandardProfile ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax31#StandardProfile; class: Classification; claim: enumeration. The three standard profiles are a closed set. A profile is not a conformance requirement."@en .
+
+uax31:EventB-math-profile a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-1-mathematical-compatibility-notation-profile" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax31:mathematicalCompatibility ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax31#mathematicalCompatibility; class: Undetermined; claim: unresolved. The profile adds a character set to start and continue and removes some pattern-syntax characters. Those characters are not a closed set in this ontology."@en .
+
+uax31:EventB-emoji-profile a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-emoji-profile" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax31:emojiProfile ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax31#emojiProfile; class: Undetermined; claim: unresolved. The profile adds the emoji set and switches a lexer when a sequence starts. The emoji set is UTS #51, which this ontology cites and does not import, and it is not a class here."@en .
+
+uax31:EventB-ignorable-profile a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-3-default-ignorable-exclusion-profile" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax31:defaultIgnorableExclusion ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax31#defaultIgnorableExclusion; class: Undetermined; claim: unresolved. The profile removes default-ignorable code points. That set is the character database, not a closed set here."@en .
+
+uax31:EventB-customization a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-2-customization" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class declares this clause, so there is no closure document. Adding a character to one category and subtracting it from the others has no carrier."@en .
+
+uax31:EventB-display-format a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-3-display-format" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class declares this clause. Display may differ from comparison, and the examples name case folding and compatibility folding. The annex does not choose one comparison form."@en .

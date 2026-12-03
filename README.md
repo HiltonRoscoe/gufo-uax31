@@ -32,6 +32,18 @@ The six lexical properties are a closed set of abstract individuals. Pattern syn
 
 Code-point membership, the NFKC adjustments, case-fold edge cases, bidirectional ordering, and the order of required spaces are recorded. Each rationale names the character database, UAX #9, or an order OWL 2 DL cannot state.
 
+## Event-B
+
+Camille text under `eventb/` is the behavioral source. The translator is `com.hiltonroscoe.gufo.harness.eventb.CamilleToRodin`. This repository does not commit a Rodin save.
+
+A later Unicode version may move a character into ID_Start from Unassigned, Other Assigned, or ID_Nonstart; into ID_Nonstart from Unassigned or Other Assigned; and into Other Assigned only from Unassigned. Each of those is one development. The four stability categories are copied. The six change individuals stay in the ontology.
+
+Once a string qualifies as an identifier, a later version leaves it qualified. That is `eventb/stable-identifier/`. The character list that achieves it is not determined by the annex.
+
+A hashtag is recognized only when no continue character precedes the start, and it is not recognized when one does. The three number-sign markers stay in the ontology.
+
+Closed sets, disjointness, the identifier shape, and the twelve requirements stay in OWL. A choice the annex leaves to an implementation, a character table, and a normalization form are recorded. UAX #15 is not imported, so a normalization result is not a carrier. The registry is the `*-coverage.ttl` files under `eventb/`. The reasoned modules do not import it.
+
 ## Layout
 
 ```
@@ -47,6 +59,5 @@ ontology/extracted-manifest.txt  re-extraction of references/
 ontology/provisions.tsv          requirement rows from that extraction
 cq/                              competency-question catalogs the gate executes
 docs/clause-map.md               clause to phase map, written before the domain axioms
+eventb/                          Camille developments and their coverage rows
 ```
-
-This repository is an ontology. It has no Event-B context, machine, or proof.
