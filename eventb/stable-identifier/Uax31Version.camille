@@ -1,0 +1,13 @@
+context Uax31Version /* Version advance for stable identifiers. current and future are machine state. They are not Unicode version individuals. */
+
+sets
+  Version /* The version before a later standard, and that later standard. */
+
+constants
+  current
+  future
+
+axioms
+  @versions partition(Version,{current},{future}) /* The two moments are distinct and exhaust Version. */
+
+end

@@ -1,0 +1,38 @@
+machine StableIdentifier_flag /* Superposition. standing and version are retained. retained is true exactly when the version is the later one, and the string still qualifies. */
+
+refines StableIdentifier
+
+sees Uax31Version
+
+variables
+  standing /* Retained from StableIdentifier. */
+  version /* Retained from StableIdentifier. */
+  retained /* The later version still counts the string as an identifier. Not a new class. */
+
+invariants
+  @typing_standing standing∈BOOL
+  @typing_version version∈Version
+  @kept standing=TRUE
+  @typing_retained retained∈BOOL
+  @glue version=future⇔retained=TRUE /* Gluing invariant. The flag is the later version. */
+
+events
+  event INITIALISATION
+  then
+  @init_standing standing ≔ TRUE
+  @init_version version ≔ current
+  @init_retained retained ≔ FALSE
+  end
+
+  event advance /* The same guards. The flag records the later version. */
+  refines advance
+  where
+  @grd_standing standing=TRUE
+  @grd_version version=current
+  then
+  @act_standing standing ≔ TRUE
+  @act_version version ≔ future
+  @act_retained retained ≔ TRUE
+  end
+
+end

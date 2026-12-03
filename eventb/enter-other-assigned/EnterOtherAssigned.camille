@@ -1,0 +1,24 @@
+machine EnterOtherAssigned /* Abstract machine for the plus sign into Other Assigned. The event is enabled only from Unassigned. */
+
+sees Uax31Categories
+
+variables
+  category /* The character's stability category. */
+
+invariants
+  @typing_category category∈StabilityCategory
+
+events
+  event INITIALISATION
+  then
+  @init_category category ≔ unassigned
+  end
+
+  event enterOtherAssigned /* One permitted change into the target category. */
+  where
+  @grd_sources category=unassigned
+  then
+  @act_category category ≔ otherAssigned
+  end
+
+end

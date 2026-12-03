@@ -1,0 +1,26 @@
+machine HashtagDecline /* Do not recognize a hashtag when a continue character precedes the start. The three start markers and the emoji continue set stay in the ontology. */
+
+sees Uax31HashtagDecline
+
+variables
+  outcome /* Whether recognition has declined the string. */
+
+invariants
+  @typing_outcome outcome∈Outcome
+
+events
+  event INITIALISATION
+  then
+  @init_outcome outcome ≔ pending
+  end
+
+  event decline /* Decline the string. Enabled only when a continue character precedes the start. */
+  any edge
+  where
+  @grd_edge edge∈Boundary
+  @grd_preceded edge=preceded
+  then
+  @act_outcome outcome ≔ declined
+  end
+
+end

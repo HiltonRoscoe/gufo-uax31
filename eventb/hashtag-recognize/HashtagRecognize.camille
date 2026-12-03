@@ -1,0 +1,26 @@
+machine HashtagRecognize /* Recognize a hashtag only when no continue character precedes the start. The three start markers and the emoji continue set stay in the ontology. */
+
+sees Uax31HashtagBoundary
+
+variables
+  outcome /* Whether recognition has accepted the string. */
+
+invariants
+  @typing_outcome outcome∈Outcome
+
+events
+  event INITIALISATION
+  then
+  @init_outcome outcome ≔ pending
+  end
+
+  event recognize /* Accept the string. Enabled only for a clear boundary. */
+  any edge
+  where
+  @grd_edge edge∈Boundary
+  @grd_clear edge=clear
+  then
+  @act_outcome outcome ≔ accepted
+  end
+
+end

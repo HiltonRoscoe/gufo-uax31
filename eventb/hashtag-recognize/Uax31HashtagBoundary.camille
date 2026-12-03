@@ -1,0 +1,17 @@
+context Uax31HashtagBoundary /* The precede test for hashtag recognition. clear means no continue character before the start. preceded means one is there. Neither constant is a character. */
+
+sets
+  Boundary /* Whether a continue character sits before the start. */
+  Outcome /* Recognition has not been decided, or the string is a hashtag. */
+
+constants
+  preceded
+  clear
+  pending
+  accepted
+
+axioms
+  @boundary partition(Boundary,{preceded},{clear}) /* The two observations are distinct and exhaust Boundary. */
+  @outcome partition(Outcome,{pending},{accepted}) /* The string is either not yet judged or accepted. */
+
+end

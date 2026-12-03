@@ -1,0 +1,66 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix uax31: <https://hiltonroscoe.com/ns/gufo/uax31#> .
+
+# Sentences of this development. Not part of the reasoned ontology.
+# This file imports the Event-B coverage vocabulary and does not import the identifiers module.
+
+<https://hiltonroscoe.com/ns/gufo/uax31#stable-identifier-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "UAX #31 stable identifier Event-B coverage"@en ;
+    rdfs:comment "Camille coverage for eventb/stable-identifier/. The identifiers module does not import this document."@en .
+
+uax31:EventB-stable-version a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-default-identifiers" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax31Version.buc" ;
+    ebcov:rodinElement "Version" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: current and future are machine state. They are not a Unicode version class."@en .
+
+uax31:EventB-stable-advance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-default-identifiers" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "StableIdentifier.bum" ;
+    ebcov:rodinElement "advance" ;
+    ebcov:guard "standing=TRUE" ;
+    ebcov:guard "version=current" ;
+    ebcov:action "standing ≔ TRUE" ;
+    ebcov:action "version ≔ future" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: standing=TRUE before a later version, and standing=TRUE after. Requirement R1b. The qualification flag is machine state."@en .
+
+uax31:EventB-stable-kept a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-default-identifiers" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "StableIdentifier.bum" ;
+    ebcov:rodinElement "kept" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: standing stays TRUE. A qualified string is not dropped."@en .
+
+uax31:EventB-stable-advance-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-default-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StableIdentifier_flag.bum" ;
+    ebcov:rodinElement "advance" ;
+    ebcov:refines "advance" ;
+    ebcov:guard "standing=TRUE" ;
+    ebcov:guard "version=current" ;
+    ebcov:action "standing ≔ TRUE" ;
+    ebcov:action "version ≔ future" ;
+    ebcov:action "retained ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: standing=TRUE before a later version, and standing=TRUE after. The concrete event records the later version."@en .
+
+uax31:EventB-stable-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-default-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StableIdentifier_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: version=future exactly when retained is TRUE."@en .
+
+uax31:EventB-stable-retained a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-default-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StableIdentifier_flag.bum" ;
+    ebcov:rodinElement "retained" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: retained is machine state for the later version. It is not a character list."@en .
+

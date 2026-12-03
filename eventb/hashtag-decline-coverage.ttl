@@ -1,0 +1,57 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix uax31: <https://hiltonroscoe.com/ns/gufo/uax31#> .
+
+# Sentences of this development. Not part of the reasoned ontology.
+# This file imports the Event-B coverage vocabulary and does not import the identifiers module.
+
+<https://hiltonroscoe.com/ns/gufo/uax31#hashtag-decline-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "UAX #31 hashtag decline Event-B coverage"@en ;
+    rdfs:comment "Camille coverage for eventb/hashtag-decline/. The identifiers module does not import this document."@en .
+
+uax31:EventB-hashtag-decline-boundary a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-hashtag-identifiers" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax31HashtagDecline.buc" ;
+    ebcov:rodinElement "Boundary" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: clear and preceded are machine state for the precede test. They are not hashtag markers."@en .
+
+uax31:EventB-hashtag-decline a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-hashtag-identifiers" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "HashtagDecline.bum" ;
+    ebcov:rodinElement "decline" ;
+    ebcov:guard "edge∈Boundary" ;
+    ebcov:guard "edge=preceded" ;
+    ebcov:action "outcome ≔ declined" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: enabled only when a continue character precedes the start, then the string is not a hashtag."@en .
+
+uax31:EventB-hashtag-decline-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-hashtag-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HashtagDecline_flag.bum" ;
+    ebcov:rodinElement "decline" ;
+    ebcov:refines "decline" ;
+    ebcov:guard "edge∈Boundary" ;
+    ebcov:guard "edge=preceded" ;
+    ebcov:action "outcome ≔ declined" ;
+    ebcov:action "declinedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: enabled only when a continue character precedes the start, then the string is not a hashtag. The concrete event adds the flag."@en .
+
+uax31:EventB-hashtag-decline-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-hashtag-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HashtagDecline_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: outcome=declined exactly when declinedFlag is TRUE."@en .
+
+uax31:EventB-hashtag-declined-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-hashtag-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HashtagDecline_flag.bum" ;
+    ebcov:rodinElement "declinedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: declinedFlag is machine state. It is not a hashtag marker."@en .
+

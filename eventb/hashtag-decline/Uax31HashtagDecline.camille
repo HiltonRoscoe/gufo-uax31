@@ -1,0 +1,17 @@
+context Uax31HashtagDecline /* The precede test when a continue character sits before the start. declined is the outcome the recommendation states for that case. */
+
+sets
+  Boundary /* Whether a continue character sits before the start. */
+  Outcome /* Recognition has not been decided, or the string is not a hashtag. */
+
+constants
+  preceded
+  clear
+  pending
+  declined
+
+axioms
+  @boundary partition(Boundary,{preceded},{clear}) /* The two observations are distinct and exhaust Boundary. */
+  @outcome partition(Outcome,{pending},{declined}) /* The string is either not yet judged or declined. */
+
+end

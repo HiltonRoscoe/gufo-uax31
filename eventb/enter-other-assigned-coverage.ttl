@@ -1,0 +1,59 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix uax31: <https://hiltonroscoe.com/ns/gufo/uax31#> .
+
+# Sentences of this development. Not part of the reasoned ontology.
+# This file imports the Event-B coverage vocabulary and does not import the identifiers module.
+
+<https://hiltonroscoe.com/ns/gufo/uax31#enter-other-assigned-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "UAX #31 enter Other Assigned Event-B coverage"@en ;
+    rdfs:comment "Camille coverage for eventb/enter-other-assigned/. The identifiers module does not import this document."@en .
+
+uax31:EventB-enter-other-assigned-categories a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-stability" ;
+    ebcov:status "context" ;
+    ebcov:subject uax31:StabilityCategory ;
+    ebcov:rodinComponent "Uax31Categories.buc" ;
+    ebcov:rodinElement "StabilityCategory" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax31#StabilityCategory; class: Classification; claim: enumeration. The context copies the four stability categories and no other constant. The guard uses them."@en .
+
+uax31:EventB-enter-other-assigned a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-stability" ;
+    ebcov:status "machine" ;
+    ebcov:subject uax31:StabilityCategory ;
+    ebcov:rodinComponent "EnterOtherAssigned.bum" ;
+    ebcov:rodinElement "enterOtherAssigned" ;
+    ebcov:guard "category=unassigned" ;
+    ebcov:action "category ≔ otherAssigned" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax31#PermittedCategoryChange; carrier: https://hiltonroscoe.com/ns/gufo/uax31#StabilityCategory; class: Transition; claim: source unassigned, then otherAssigned."@en .
+
+uax31:EventB-enter-other-assigned-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-stability" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax31:StabilityCategory ;
+    ebcov:rodinComponent "EnterOtherAssigned_flag.bum" ;
+    ebcov:rodinElement "enterOtherAssigned" ;
+    ebcov:refines "enterOtherAssigned" ;
+    ebcov:guard "category=unassigned" ;
+    ebcov:action "category ≔ otherAssigned" ;
+    ebcov:action "entered ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax31#PermittedCategoryChange; carrier: https://hiltonroscoe.com/ns/gufo/uax31#StabilityCategory; class: Transition; claim: source unassigned, then otherAssigned. The concrete event adds the flag."@en .
+
+uax31:EventB-enter-other-assigned-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-stability" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax31:StabilityCategory ;
+    ebcov:rodinComponent "EnterOtherAssigned_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax31#PermittedCategoryChange; carrier: https://hiltonroscoe.com/ns/gufo/uax31#StabilityCategory; class: Transition; claim: category=otherAssigned exactly when entered is TRUE."@en .
+
+uax31:EventB-enter-other-assigned-entered a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-stability" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EnterOtherAssigned_flag.bum" ;
+    ebcov:rodinElement "entered" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: entered is machine state for this target. It is not a second stability category."@en .
+

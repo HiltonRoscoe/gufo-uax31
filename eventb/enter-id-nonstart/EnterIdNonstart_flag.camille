@@ -1,0 +1,32 @@
+machine EnterIdNonstart_flag /* Superposition. category is retained. entered is true exactly when the category is the target of this change. */
+
+refines EnterIdNonstart
+
+sees Uax31Categories
+
+variables
+  category /* Retained from EnterIdNonstart. */
+  entered /* The change into this target has occurred. Not a new class. */
+
+invariants
+  @typing_category category∈StabilityCategory
+  @typing_entered entered∈BOOL
+  @glue category=idNonstart⇔entered=TRUE /* Gluing invariant. The flag matches the target category. */
+
+events
+  event INITIALISATION
+  then
+  @init_category category ≔ unassigned
+  @init_entered entered ≔ FALSE
+  end
+
+  event enterIdNonstart /* The same guard as the abstract event, and the flag. */
+  refines enterIdNonstart
+  where
+  @grd_sources category∈{unassigned,otherAssigned}
+  then
+  @act_category category ≔ idNonstart
+  @act_entered entered ≔ TRUE
+  end
+
+end

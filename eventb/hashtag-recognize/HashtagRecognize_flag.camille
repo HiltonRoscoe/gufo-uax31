@@ -1,0 +1,34 @@
+machine HashtagRecognize_flag /* Superposition. outcome is retained. acceptedFlag is true exactly when recognition has accepted the string. */
+
+refines HashtagRecognize
+
+sees Uax31HashtagBoundary
+
+variables
+  outcome /* Retained from HashtagRecognize. */
+  acceptedFlag /* This machine's view of an accepted hashtag. Not a new class. */
+
+invariants
+  @typing_outcome outcome∈Outcome
+  @typing_flag acceptedFlag∈BOOL
+  @glue outcome=accepted⇔acceptedFlag=TRUE /* Gluing invariant. The flag matches acceptance. */
+
+events
+  event INITIALISATION
+  then
+  @init_outcome outcome ≔ pending
+  @init_flag acceptedFlag ≔ FALSE
+  end
+
+  event recognize /* The same guards. The flag records acceptance. */
+  refines recognize
+  any edge
+  where
+  @grd_edge edge∈Boundary
+  @grd_clear edge=clear
+  then
+  @act_outcome outcome ≔ accepted
+  @act_flag acceptedFlag ≔ TRUE
+  end
+
+end
